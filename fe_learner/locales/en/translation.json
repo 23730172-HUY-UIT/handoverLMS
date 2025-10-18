@@ -1,0 +1,91 @@
+{
+  "header": {
+    "nav": {
+      "home": "HOME",
+      "library": "COURSE LIBRARY",
+      "paths": "DEVELOPMENT PATHS",
+      "about": "ABOUT US"
+    },
+    "searchPlaceholder": "Search for anything",
+    "login": "LOGIN"
+  },
+  "userProfile": {
+    "name": "User Name",
+    "myProfile": "My Profile",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "hero": {
+    "title": "From Learning <1/> to Leading",
+    "subtitle": "Unlock your potential. Grow with us",
+    "cta": "SIGN-UP NOW"
+  },
+  "promo": {
+    "subtitle": "ELITE / WE ARE ELITERRIFIC",
+    "title": "DEVELOPMENT TRAINING<br/>PROGRAM IN 2025",
+    "description": "The Development Training Program in 2025 is designed to enhance employee skills, strengthen leadership capacity, and foster a culture of continuous improvement across all departments.",
+    "cta": "STUDY NOW",
+    "contact": {
+      "number": "2028",
+      "team": "Training Team/HR"
+    }
+  },
+  "news": {
+    "title": "The Newest News"
+  },
+  "paths": {
+    "title": "Featured Development Paths",
+    "card1_title": "Path 1",
+    "card1_desc": "Create a professional resume using our built-in resume builder.",
+    "card2_title": "Path 2",
+    "card2_desc": "Create a professional resume using our built-in resume builder.",
+    "card3_title": "Path 3",
+    "card3_desc": "Create a professional resume using our built-in resume builder.",
+    "cta": "Details"
+  },
+  "newestCourses": {
+    "title": "The Newest Courses",
+    "course_prefix": "Course",
+    "viewAll": "View All"
+  },
+  "benefits": {
+    "title": "Benefits of the system",
+    "item1_title": "Hands-on training",
+    "item1_desc": "Upskill effectively with AI-powered coding exercises, practice tests, and quizzes.",
+    "item2_title": "Certification prep",
+    "item2_desc": "Prep for industry-recognized certifications by solving real-world challenges and earn badges along the way.",
+    "item3_title": "Insights and analytics",
+    "item3_desc": "Fast-track goals with advanced insights plus a dedicated customer success team to help drive effective.",
+    "item4_title": "Customizable content",
+    "item4_desc": "Create tailored learning paths for team and organization goals and even host your own content and resources."
+  },
+  "unlock": {
+    "title1": "UNLOCK YOUR POTENTIAL",
+    "title2": "GROW WITH US",
+    "cta": "SIGN-UP NOW"
+  },
+  "footer": {
+    "address_label": "Address:",
+    "address_value": "Lot D, Loc An - Binh Son Industrial Park, Long Thanh, Dong Nai, Viet Nam",
+    "contact_label": "Training /HR:",
+    "contact_value": "2028",
+    "explore_title": "Explore",
+    "explore_links": {
+      "library": "Course library",
+      "trainers": "List of Trainers",
+      "paths": "Development paths"
+    },
+    "about_title": "About us",
+    "about_links": {
+      "intro": "About the Training department",
+      "news": "Internal news",
+      "docs": "Document library"
+    },
+    "support_title": "Support",
+    "support_links": {
+      "contact": "Contact information",
+      "faq": "Frequently Asked Questions (FAQ)"
+    },
+    "copyright": "©2025 ELT - TRAINING. All rights reserved"
+  }
+}

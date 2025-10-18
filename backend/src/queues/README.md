@@ -1,0 +1,1 @@
+Queues: RabbitMQ consumers/producers. Add files like userQueue.js, emailQueue.js

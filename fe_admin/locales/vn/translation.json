@@ -1,0 +1,91 @@
+{
+  "header": {
+    "nav": {
+      "home": "TRANG CHỦ",
+      "library": "THƯ VIỆN KHOÁ HỌC",
+      "paths": "LỘ TRÌNH PHÁT TRIỂN",
+      "about": "GIỚI THIỆU"
+    },
+    "searchPlaceholder": "Tìm kiếm bất cứ điều gì",
+    "login": "ĐĂNG NHẬP"
+  },
+  "userProfile": {
+    "name": "User Name",
+    "myProfile": "Hồ sơ của tôi",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất"
+  },
+  "hero": {
+    "title": "From Learning <1/> to Leading",
+    "subtitle": "Unlock your potentail. Grow with us",
+    "cta": "ĐĂNG KÝ NGAY"
+  },
+  "promo": {
+    "subtitle": "ELITE / WE ARE ELITERRIFIC",
+    "title": "CHƯƠNG TRÌNH ĐÀO TẠO<br/>PHÁT TRIỂN NĂM 2025",
+    "description": "Chương trình Đào tạo Phát triển năm 2025 được thiết kế nhằm nâng cao kỹ năng của nhân viên, củng cố năng lực lãnh đạo và nuôi dưỡng văn hóa cải tiến liên tục trên tất cả các phòng ban.",
+    "cta": "HỌC NGAY",
+    "contact": {
+      "number": "2028",
+      "team": "Phòng Đào tạo/Nhân sự"
+    }
+  },
+  "news": {
+    "title": "Các tin tức mới nhất"
+  },
+  "paths": {
+    "title": "Lộ trình phát triển nổi bật",
+    "card1_title": "Lộ Trình 1",
+    "card1_desc": "Tạo một CV chuyên nghiệp bằng công cụ xây dựng CV có sẵn của chúng tôi.",
+    "card2_title": "Lộ Trình 2",
+    "card2_desc": "Tạo một CV chuyên nghiệp bằng công cụ xây dựng CV có sẵn của chúng tôi.",
+    "card3_title": "Lộ Trình 3",
+    "card3_desc": "Tạo một CV chuyên nghiệp bằng công cụ xây dựng CV có sẵn của chúng tôi.",
+    "cta": "Chi tiết"
+  },
+  "newestCourses": {
+    "title": "Các khoá học mới nhất",
+    "course_prefix": "Khoá học",
+    "viewAll": "Xem tất cả"
+  },
+  "benefits": {
+    "title": "Lợi ích của hệ thống",
+    "item1_title": "Đào tạo thực hành",
+    "item1_desc": "Nâng cao kỹ năng hiệu quả với các bài tập viết mã, bài kiểm tra thực hành và câu đố do AI hỗ trợ.",
+    "item2_title": "Chuẩn bị cho chứng chỉ",
+    "item2_desc": "Chuẩn bị cho các chứng chỉ được công nhận trong ngành bằng cách giải quyết các thách thức thực tế và nhận huy hiệu.",
+    "item3_title": "Thống kê và phân tích",
+    "item3_desc": "Theo dõi nhanh mục tiêu với thông tin chi tiết nâng cao cùng đội ngũ hỗ trợ khách hàng tận tâm.",
+    "item4_title": "Nội dung tùy chỉnh",
+    "item4_desc": "Tạo lộ trình học tập phù hợp cho mục tiêu của nhóm và tổ chức, thậm chí lưu trữ nội dung và tài nguyên của riêng bạn."
+  },
+  "unlock": {
+    "title1": "KHAI PHÁ TIỀM NĂNG",
+    "title2": "PHÁT TRIỂN CÙNG CHÚNG TÔI",
+    "cta": "ĐĂNG KÝ NGAY"
+  },
+  "footer": {
+    "address_label": "Địa chỉ:",
+    "address_value": "Lot D, KCN Lộc An - Bình Sơn, Long Thành, Đồng Nai, Việt Nam",
+    "contact_label": "Đào tạo /Nhân sự:",
+    "contact_value": "2028",
+    "explore_title": "Khám phá",
+    "explore_links": {
+      "library": "Thư viện khóa học",
+      "trainers": "Danh sách Người đào tạo",
+      "paths": "Lộ trình phát triển"
+    },
+    "about_title": "Về chúng tôi",
+    "about_links": {
+      "intro": "Giới thiệu phòng Đào tạo",
+      "news": "Tin tức nội bộ",
+      "docs": "Thư viện tài liệu"
+    },
+    "support_title": "Hỗ trợ",
+    "support_links": {
+      "contact": "Thông tin liên hệ",
+      "faq": "Câu hỏi thường gặp (FAQ)"
+    },
+    "copyright": "©2025 ELT - TRAINING. Mọi quyền được bảo lưu"
+  }
+}
