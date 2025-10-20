@@ -22,11 +22,13 @@ export async function fetchAllCourses() {
 // Cập nhật khóa học
 export async function updateCourse(courseId: string, data: any) {
   const res = await axios.put(API_ENDPOINTS.courses.update(courseId), data);
+  console.log('đã gửi update');
   return res.data;
 }
 
 // Tạo mới khóa học
 export async function createCourse(data: any) {
   const res = await axios.post(API_ENDPOINTS.courses.create, data);
+  console.log('Đã tạo mới');
   return res.data;
 }

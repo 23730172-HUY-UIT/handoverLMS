@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_USER: lmsuser
       POSTGRES_PASSWORD: lmspassword
-      POSTGRES_DB: lmsdb2
+      POSTGRES_DB: lmsdb
     ports:
       - '5432:5432'
     volumes:

@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
-import { login } from '../adminApi/userApi';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import { login } from "../../adminApi/userApi";
+import { useNavigate } from "react-router-dom";
 
-export default function LoginPage({ onLoginSuccess }: { onLoginSuccess?: (user: any) => void }) {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+export default function LoginPage({
+  onLoginSuccess,
+}: {
+  onLoginSuccess?: (user: any) => void;
+}) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -13,12 +17,12 @@ export default function LoginPage({ onLoginSuccess }: { onLoginSuccess?: (user: 
     setError(null);
     try {
       const user = await login({ username, password });
-      localStorage.setItem('user', JSON.stringify(user));
-      localStorage.setItem('role', user.role);
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("role", user.role);
       if (onLoginSuccess) onLoginSuccess(user);
-      navigate(`/`)
+      navigate(`/admin/dashboard`);
     } catch (err: any) {
-      setError(err?.response?.data?.error || 'Đăng nhập thất bại');
+      setError(err?.response?.data?.error || "Đăng nhập thất bại");
     }
   };
 

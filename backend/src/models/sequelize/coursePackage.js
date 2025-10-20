@@ -1,6 +1,6 @@
 export default function defineCoursePackage(sequelize, DataTypes) {
   return sequelize.define('CoursePackage', {
-    package_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+    course_package_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
     title: { type: DataTypes.STRING },
     description: { type: DataTypes.TEXT },
     course_ids: { type: DataTypes.ARRAY(DataTypes.INTEGER) }
