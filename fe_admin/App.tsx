@@ -14,6 +14,7 @@ import AdminHeader from "./src/modules/AdminHeader";
 import AdminNewsPage from "./src/pages/AdminNewsPage";
 import AdminUsersPage from "./src/pages/AdminUsersPage";
 import AdminDashboardPage from "./src/pages/AdminDashboardPage";
+import Test from "./src/pages/sourceTest";
 
 export default function App() {
   const [user, setUser] = useState<{
@@ -42,7 +43,8 @@ export default function App() {
       {user && user.role === "admin" && <AdminHeader />}
       <div className="flex-1">
         <Routes>
-          <Route path="/" element={<Navigate to="/login" />} />
+          <Route path="/" element={<Navigate to="/admin/dashboard" />} />
+          <Route path="/test" element={<Test />} />
           {!user ? (
             <>
               <Route

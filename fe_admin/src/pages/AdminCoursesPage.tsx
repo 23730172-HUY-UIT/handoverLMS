@@ -154,6 +154,22 @@ export default function AdminCoursesPage() {
     setShowModal(true);
   };
 
+  const [openAssgCourseModal, setOpenAssgCourseModal] = React.useState(false);
+  const handleOpenCourseAssignModal = () => {
+    setOpenAssgCourseModal(true);
+  };
+
+  const handleCloseCourseAssignModal = () => {
+    setOpenAssgCourseModal(false);
+  };
+
+  // const [open, setOpen] = React.useState(false);
+  // const handleOpen = () => {
+  //   setOpen(true);
+  // };
+  // const handleClose = () => {
+  //   setOpen(false);
+  // };
   return (
     <div className="p-8 max-w-8xl mx-auto">
       {/* Nav tabs */}
@@ -180,6 +196,7 @@ export default function AdminCoursesPage() {
           </div>
           <div className="mb-4">
             <label className="block font-semibold mb-2">Chọn khóa học:</label>
+
             <select
               multiple
               value={selectedCourses}
