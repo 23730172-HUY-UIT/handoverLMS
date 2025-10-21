@@ -22,15 +22,14 @@ export default function ListCourseModal({
   onConfirm,
   initialSelected,
 }: ListCourseProps) {
-  //   { show, onClose, onConfirm, initialSelected = [] }
   const [selected, setSelected] = useState<string[]>(initialSelected);
-  const toggleCourseList = (course: string, checked: boolean) => {
+  const toggleCourseList = (courseId: string, checked: boolean) => {
     setSelected((prev) =>
-      checked ? [...prev, course] : prev.filter((c) => c !== course)
+      checked ? [...prev, courseId] : prev.filter((id) => id !== courseId)
     );
   };
   return (
-    <Modal show={show} onClose={onClose}>
+    <Modal size="md" show={show} onClose={onClose}>
       <ModalHeader> Choose Courses</ModalHeader>
       <ModalBody>
         <form action="" className="space-y-4">
@@ -47,8 +46,9 @@ export default function ListCourseModal({
           <Button
             type="button"
             onClick={() => {
-              onConfirm(selected);
-              onClose;
+              onConfirm(selected)
+              console.log("khóa đã chọn ", selected);
+              onClose();
             }}
           >
             Confirm

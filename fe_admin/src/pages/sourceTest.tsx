@@ -28,12 +28,11 @@ export default function Test({ onsubmit }) {
   const [loading, setLoading] = useState(false);
 
   const mappedcourse = (dt: any) =>
-    dt.map((i: any) => ({ ...i, id: i.coure_id }));
+    dt.map((i: any) => ({ ...i, id: i.course_id }));
 
   useEffect(() => {
     setLoading(true);
     fetchAllCourses().then((data) => {
-      console.log(data);
       setCourses(mappedcourse(data));
       console.log(courses);
       setLoading(false);
@@ -44,7 +43,6 @@ export default function Test({ onsubmit }) {
     register,
     handleSubmit,
     setValue,
-    courseAssign,
     watch,
     formState: { errors },
   } = useForm();
@@ -67,7 +65,7 @@ export default function Test({ onsubmit }) {
         initialFocus={courseNameInputRef}
       >
         <ModalHeader />
-        <ModalBody>
+        <ModalBody className="!h-[70vh]">
           <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white">
               Create your class
@@ -102,12 +100,13 @@ export default function Test({ onsubmit }) {
               )}
             </div>
             {/* Set schedule & date */}
-            <div className="flex flex-2 justify-between">
-              <div className="w-[200px]">
+            <div className="flex flex-3 justify-between">
+              <div className="w-xl mr-3">
                 <div className="mb-2">
                   <Label htmlFor="schedule">Pick Schedule</Label>
                 </div>
                 <Datepicker
+                  className="w-[80%]"
                   autoHide={true}
                   id="schedule"
                   name="schedule"
@@ -120,7 +119,7 @@ export default function Test({ onsubmit }) {
                   }
                 />
               </div>
-              <div className="w-[200px]">
+              <div className="w-xl">
                 <div className="mb-2 ">
                   <Label htmlFor="booking-rooms">Booking Room</Label>
                 </div>
@@ -134,41 +133,44 @@ export default function Test({ onsubmit }) {
                   )}
                 </Dropdown>
               </div>
+              <div className="w-xl">
+                <div className="mb-2 w-2xs">
+                  <Label htmlFor="description">Chọn Khóa học</Label>
+                </div>
+                <Button
+                  type="button"
+                  className="w-[60%]"
+                  onClick={() => {
+                    setOpenCourseModal(true);
+                    console.log(courses);
+                  }}
+                >
+                  {selectedCourse.length > 0
+                    ? `${selectedCourse.length} khóa học`
+                    : "Choose Courses"}
+                </Button>
+                {errors.courseAssign && (
+                  <p className="text-red-500 text-sm">
+                    Selected Course is required
+                  </p>
+                )}
+                <ListCourseModal
+                  courses={courses}
+                  show={openCourseModal}
+                  onClose={() => setOpenCourseModal(false)}
+                  onConfirm={(courses) => {
+                    setSelectedCourse(courses);
+                    setValue("courseAssign", courses, { shouldValidate: true });
+                  }}
+                  initialSelected={selectedCourse || []}
+                />
+              </div>
             </div>
             <div className="flex justify-between">
               <div className="flex items-center gap-2">
-                <Checkbox id="remember" />
-                <Label htmlFor="remember">Remember me</Label>
+                <Checkbox id="online" />
+                <Label htmlFor="online">Online</Label>
               </div>
-            </div>
-            <div>
-              <div className="mb-2 w-2xs">
-                <Label htmlFor="description">Chọn Khóa học</Label>
-              </div>
-              <Button
-                type="button"
-                onClick={() => setOpenCourseModal(true)}
-                className=""
-              >
-                {selectedCourse.length > 0
-                  ? `${selectedCourse.length} khóa học`
-                  : "Chọn Khóa học"}
-              </Button>
-              {errors.courseAssign && (
-                <p className="text-red-500 text-sm">
-                  Selected Course is required
-                </p>
-              )}
-              <ListCourseModal
-                courses={courses}
-                show={openCourseModal}
-                onClose={() => setOpenCourseModal(false)}
-                onConfirm={(courses) => {
-                  setSelectedCourse(courses);
-                  setValue("courseAssign", courses, { shouldValidate: true });
-                }}
-                initialSelected={selectedCourse}
-              />
             </div>
             <div className="w-full">
               <Button type="submit">Set Training Schedule</Button>
