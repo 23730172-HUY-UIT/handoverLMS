@@ -13,12 +13,17 @@ import {
   DropdownItem,
 } from "flowbite-react";
 import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { set, useForm } from "react-hook-form";
 import { fetchAllCourses, fetchCourseDetail } from "@/adminApi/courseApi";
 import ListCourseModal from "../components/Courses";
+import AssignEmployeeModal from "../modules/AssignEmployeeModal";
+import { useUserManager } from "../../hooks/useUserManager";
 
 export default function Test({ onsubmit }) {
   const [openCourseModal, setOpenCourseModal] = useState(false);
+  const [openEmployeeModal, setOpenEmployeeModal] = useState(false);
+  const [selectedEmployee, setSelectedEmployee] = useState<string[]>([]);
+  const [employee, setEmployee] = useState([]);
   const [openModal, setOpenModal] = useState(true);
   const courseNameInputRef = useRef<HTMLInputElement>(null);
   const [room, setRoom] = useState("");
@@ -27,8 +32,14 @@ export default function Test({ onsubmit }) {
   const [selectedCourse, setSelectedCourse] = useState<[]>([]);
   const [loading, setLoading] = useState(false);
 
+  const getEmployeeData = useUserManager().users;
+
   const mappedcourse = (dt: any) =>
     dt.map((i: any) => ({ ...i, id: i.course_id }));
+
+  useEffect(() => {
+    setEmployee(getEmployeeData);
+  }, [getEmployeeData]);
 
   useEffect(() => {
     setLoading(true);
@@ -70,6 +81,7 @@ export default function Test({ onsubmit }) {
             <h3 className="text-xl font-medium text-gray-900 dark:text-white">
               Create your class
             </h3>
+            {/* Create class Name */}
             <div>
               <div className="mb-2 block">
                 <Label htmlFor="className">Your Class Name</Label>
@@ -87,6 +99,7 @@ export default function Test({ onsubmit }) {
                 <p className="text-red-500 text-sm">Class name is required</p>
               )}
             </div>
+            {/* Add desc for class */}
             <div>
               <div className="mb-2 block">
                 <Label htmlFor="description">Description</Label>
@@ -165,6 +178,50 @@ export default function Test({ onsubmit }) {
                   initialSelected={selectedCourse || []}
                 />
               </div>
+            </div>
+            {/* filter employee */}
+            <div>
+              {" "}
+              <div className="mb-2 w-xs">
+                <Label htmlFor="employeeAssign">Choose employee List</Label>
+              </div>
+              <Button
+                type="button"
+                className="w-[26%]"
+                onClick={() => {
+                  setOpenEmployeeModal(true);
+                  console.log(employee);
+                }}
+              >
+                {selectedEmployee.length > 0
+                  ? `${selectedEmployee.length} nhân viên`
+                  : "Choose Employees"}
+              </Button>
+              {errors.employeeAssign && (
+                <p className="text-red-500 text-sm">
+                  Selected Employee is required
+                </p>
+              )}
+              <Modal
+                show={openEmployeeModal}
+                size="xxl"
+                popup
+                onClose={() => setOpenEmployeeModal(false)}
+              >
+                <ModalHeader className="font-bold p-4 text-lg">
+                  Assign Employees
+                </ModalHeader>
+                <AssignEmployeeModal
+                  employees={employee}
+                  onSubmit={(selectedIds) => {
+                    setSelectedEmployee(selectedIds);
+                    setValue("employeeAssign", selectedIds, {
+                      shouldValidate: true,
+                    });
+                    setOpenEmployeeModal(false);
+                  }}
+                />
+              </Modal>
             </div>
             <div className="flex justify-between">
               <div className="flex items-center gap-2">

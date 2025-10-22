@@ -3,7 +3,7 @@ import { Op } from 'sequelize';
 
 export async function getAllUsers() {
   const result = await User.findAll({
-    attributes: ['user_id', 'username', 'role', 'name', 'email', 'level', 'title']
+    attributes: ['user_id', 'username', 'role', 'name', 'email', 'level', 'title', 'position', 'department', 'promotion']
   });
   return result.map(u => u.get({ plain: true }));
 }
@@ -50,7 +50,7 @@ export async function updateUserById(id, updates) {
   if (Object.keys(allowed).length === 0) return null;
   await User.update(allowed, { where: { id } });
   const result = await User.findByPk(id, {
-    attributes: ['id', 'username', 'role', 'name', 'email', 'level', 'title']
+    attributes: ['user_id', 'username', 'role', 'name', 'email', 'level', 'title']
   });
   return result ? result.get({ plain: true }) : null;
 }
@@ -58,7 +58,7 @@ export async function updateUserById(id, updates) {
 export async function getUsersByRole(role) {
   const result = await User.findAll({
     where: { role },
-    attributes: ['id', 'username', 'role', 'name', 'email']
+    attributes: ['user_id', 'username', 'role', 'name', 'email']
   });
   return result.map(u => u.get({ plain: true }));
 }

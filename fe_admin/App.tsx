@@ -1,11 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Navigate,
-  useNavigate,
-} from "react-router-dom";
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { Footer } from "./src/modules/Footer";
 import AdminCoursesPage from "./src/pages/AdminCoursesPage";
 import LoginPage from "./src/pages/LoginPage";
@@ -43,7 +37,6 @@ export default function App() {
       {user && user.role === "admin" && <AdminHeader />}
       <div className="flex-1">
         <Routes>
-          <Route path="/" element={<Navigate to="/admin/dashboard" />} />
           <Route path="/test" element={<Test />} />
           {!user ? (
             <>
@@ -56,6 +49,7 @@ export default function App() {
             </>
           ) : (
             <>
+              <Route path="/" element={<Navigate to="/admin/dashboard" />} />
               <Route
                 path="/admin/courses"
                 element={

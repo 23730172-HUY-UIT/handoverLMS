@@ -39,7 +39,9 @@ CREATE TABLE users (
   level TEXT,
   title TEXT,
   "position" TEXT,
-  start_date TIMESTAMP
+  start_date TIMESTAMP,
+  department VARCHAR(100),
+  promotion BOOLEAN
 );
 
 CREATE TABLE instructors (

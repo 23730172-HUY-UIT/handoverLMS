@@ -3,6 +3,19 @@ import CreatePackageModal from "../modules/CreatePackageModal";
 import ModalCourse from "../modules/CreateCourse";
 import { useCourseManager } from "../../hooks/useCourseManager";
 import { Course } from "@/type.ts";
+import AssignmentPage from "../modules/AssignmentPage";
+import { set } from "react-hook-form";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionPanel,
+  AccordionTitle,
+  Table,
+  TableBody,
+  TableHead,
+  TableHeadCell,
+  TableRow,
+} from "flowbite-react";
 
 const tabs = [
   { key: "courses", label: "Khóa học" },
@@ -80,96 +93,12 @@ export default function AdminCoursesPage() {
     setSelectedUsers([]);
     setSelectedDate("");
   };
-  // export default function AdminCoursesPage() {
-  //   const courseManager = useCourseManager();
-  //   const {
-  //     courses,
-  //     selected,
-  //     setSelected,
-  //     form,
-  //     setForm,
-  //     tagInput,
-  //     setTagInput,
-  //     skillInput,
-  //     setSkillInput,
-  //     outcomeInput,
-  //     setOutcomeInput,
-  //     showModal,
-  //     setShowModal,
-  //     showContentModal,
-  //     setShowContentModal,
-  //     editingContent,
-  //     setEditingContent,
-  //     packages,
-  //     editingPackage,
-  //     setEditingPackage,
-  //     modalOpen,
-  //     setModalOpen,
-  //     activeTab,
-  //     setActiveTab,
-  //     loading,
-  //     error,
-  //     success,
-  //     handleDelete,
-  //     handleEdit,
-  //     handleChange,
-  //     handleModuleChange,
-  //     handleAddModule,
-  //     handleRemoveModule,
-  //     handleLessonChange,
-  //     handleLessonContentChange,
-  //     handleAddLesson,
-  //     handleRemoveLesson,
-  //     handleSubmit,
-  //     handleCreateOrUpdatePackage,
-  //     handleDeletePackage,
-  //     uploadLessonFile,
-  //     emptyCourse,
-  //   } = courseManager;
-
-  // State cho tab gán khóa học
-  // const [selectedCourses, setSelectedCourses] = React.useState<string[]>([]);
-  // const [selectedUsers, setSelectedUsers] = React.useState<string[]>([]);
-  // const [selectedDate, setSelectedDate] = React.useState<string>("");
-  // // TODO: lấy danh sách học viên và khóa học từ API
-  // const dummyCourses = courses;
-  // const dummyUsers = [
-  //   { id: "1", name: "Nguyễn Văn A" },
-  //   { id: "2", name: "Trần Thị B" },
-  //   { id: "3", name: "Lê Văn C" },
-  // ];
-  // const handleAssignCourses = () => {
-  //   // TODO: gọi API tạo lịch học/gán khóa học
-  //   alert(
-  //     `Gán các khóa học ${selectedCourses.join(", ")} cho học viên ${selectedUsers.join(", ")} vào ngày ${selectedDate}`
-  //   );
-  //   // Reset form
-  //   setSelectedCourses([]);
-  //   setSelectedUsers([]);
-  //   setSelectedDate("");
-  // };
-
   const handleEditAndOpenModal = async (id: string) => {
     await handleEdit(id);
     setShowModal(true);
   };
 
-  const [openAssgCourseModal, setOpenAssgCourseModal] = React.useState(false);
-  const handleOpenCourseAssignModal = () => {
-    setOpenAssgCourseModal(true);
-  };
-
-  const handleCloseCourseAssignModal = () => {
-    setOpenAssgCourseModal(false);
-  };
-
-  // const [open, setOpen] = React.useState(false);
-  // const handleOpen = () => {
-  //   setOpen(true);
-  // };
-  // const handleClose = () => {
-  //   setOpen(false);
-  // };
+  const [assignment, setAssignment] = React.useState();
   return (
     <div className="p-8 max-w-8xl mx-auto">
       {/* Nav tabs */}
@@ -190,69 +119,37 @@ export default function AdminCoursesPage() {
       </div>
 
       {activeTab === "assign" && (
-        <div className="bg-white rounded shadow p-8 text-gray-700 w-full">
-          <div className="text-2xl font-bold mb-6 text-green-700">
-            Gán khóa học cho học viên
-          </div>
-          <div className="mb-4">
-            <label className="block font-semibold mb-2">Chọn khóa học:</label>
-
-            <select
-              multiple
-              value={selectedCourses}
-              onChange={(e) =>
-                setSelectedCourses(
-                  Array.from(e.target.selectedOptions, (opt) => opt.value)
-                )
-              }
-              className="w-full border rounded p-2"
-            >
-              {dummyCourses.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.title}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="mb-4">
-            <label className="block font-semibold mb-2">Chọn học viên:</label>
-            <select
-              multiple
-              value={selectedUsers}
-              onChange={(e) =>
-                setSelectedUsers(
-                  Array.from(e.target.selectedOptions, (opt) => opt.value)
-                )
-              }
-              className="w-full border rounded p-2"
-            >
-              {dummyUsers.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="mb-4">
-            <label className="block font-semibold mb-2">
-              Chọn ngày bắt đầu:
-            </label>
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="border rounded p-2 w-full"
-            />
-          </div>
-          <button
-            className="px-5 py-2 bg-gradient-to-r from-green-400 to-lime-500 text-white rounded-lg shadow font-semibold hover:scale-105 transition"
-            onClick={handleAssignCourses}
-          >
-            Tạo lịch học & gán khóa học
-          </button>
-        </div>
+        <Accordion>
+          <AccordionPanel>
+            <AccordionTitle> Create new yours Classes</AccordionTitle>
+            <AccordionContent>
+              <AssignmentPage
+                onsubmit={(data) => {
+                  setAssignment(data);
+                  console.log(data);
+                }}
+              />
+            </AccordionContent>
+          </AccordionPanel>
+          <AccordionPanel>
+            <AccordionTitle> Yours Class already Create</AccordionTitle>
+            <AccordionContent>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableHeadCell>Class Name</TableHeadCell>
+                    <TableHeadCell>Description</TableHeadCell>
+                    <TableHeadCell>Schedule</TableHeadCell>
+                    <TableHeadCell>Create By</TableHeadCell>
+                    <TableHeadCell>Status</TableHeadCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody></TableBody>
+              </Table>
+            </AccordionContent>
+          </AccordionPanel>
+        </Accordion>
       )}
-
       {/* Tab content */}
       {activeTab === "courses" && (
         <div className="bg-white rounded shadow p-8 text-gray-700">
