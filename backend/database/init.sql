@@ -3,6 +3,7 @@ DROP TABLE IF EXISTS submissions;
 DROP TABLE IF EXISTS schedules;
 DROP TABLE IF EXISTS progress;
 DROP TABLE IF EXISTS assignments;
+DROP TABLE IF EXISTS package_course_items;
 DROP TABLE IF EXISTS course_packages;
 DROP TABLE IF EXISTS lesson_content;
 DROP TABLE IF EXISTS faqs;
@@ -46,6 +47,7 @@ CREATE TABLE users (
 
 CREATE TABLE instructors (
   instructor_id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(user_id),
   name TEXT,
   title TEXT,
   avatar VARCHAR(255),
@@ -75,14 +77,16 @@ CREATE TABLE courses (
 CREATE TABLE modules (
   module_id SERIAL PRIMARY KEY,
   course_id INTEGER REFERENCES courses(course_id),
-  title TEXT
+  title TEXT,
+  "order" INTEGER
 );
 
 CREATE TABLE lessons (
   lesson_id SERIAL PRIMARY KEY,
   module_id INTEGER REFERENCES modules(module_id),
   title TEXT,
-  duration INTEGER
+  duration INTEGER,
+  content TEXT
 );
 
 CREATE TABLE reviews (
@@ -121,8 +125,25 @@ CREATE TABLE course_packages (
   course_package_id SERIAL PRIMARY KEY,
   title TEXT,
   description TEXT,
-  course_ids INTEGER[]
+  course_ids INTEGER[],
+  instructor_id INTEGER REFERENCES instructors(instructor_id),
+  image VARCHAR(255),
+  price FLOAT DEFAULT 0,
+  level TEXT,
+  featured BOOLEAN DEFAULT FALSE
 );
+
+-- Bảng trung gian để ánh xạ khóa học trong gói (cho phép order và metadata)
+CREATE TABLE package_course_items (
+  id SERIAL PRIMARY KEY,
+  course_package_id INTEGER NOT NULL REFERENCES course_packages(course_package_id) ON DELETE CASCADE,
+  course_id INTEGER NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+  "order" INTEGER DEFAULT 0,
+  UNIQUE (course_package_id, course_id)
+);
+
+-- Index giúp truy vấn theo owner/instructor nhanh hơn
+CREATE INDEX IF NOT EXISTS idx_course_packages_instructor_id ON course_packages(instructor_id);
 
 CREATE TABLE assignments (
   assignment_id SERIAL PRIMARY KEY,
