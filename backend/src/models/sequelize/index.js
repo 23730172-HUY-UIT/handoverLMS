@@ -1,10 +1,11 @@
+import sequelize from '../../config/sequelize.js';
+import { DataTypes } from 'sequelize';
+
 import defineEnrollment from './enrollment.js';
 import defineProgress from './progress.js';
 import defineAssignment from './assignment.js';
 import defineSubmission from './submission.js';
 import defineSchedule from './schedule.js';
-import sequelize from '../../config/sequelize.js';
-import { DataTypes } from 'sequelize';
 import defineUser from './user.js';
 import defineInstructor from './instructor.js';
 import defineCourse from './course.js';

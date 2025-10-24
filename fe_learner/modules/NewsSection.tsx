@@ -28,7 +28,8 @@ export const NewsSection = () => {
                         id: n.news_id
                     }));
                     // Sắp xếp tin mới nhất lên đầu
-                    const sorted = [...mapped].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+                    const sorted = [...mapped].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+                        .slice(0, 6);
                     setNewsList(sorted);
                 })
                 .catch(() => setNewsList([]));

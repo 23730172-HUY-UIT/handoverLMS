@@ -6,6 +6,7 @@ import {
   deleteNews,
 } from "../../adminApi/newsApi";
 
+import LessonContentEditor from "@/src/components/LessonContentEditor.tsx";
 const emptyNews = {
   title: "",
   summary: "",
@@ -19,16 +20,22 @@ export default function AdminNewsPage() {
   const [form, setForm] = useState<any>(emptyNews);
   const [selected, setSelected] = useState<any | null>(null);
   const [showModal, setShowModal] = useState(false);
+  const [openContenModal, setOpenContenModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
+    const mapped =  (data) => data.map((item: any) => ({ ...item, id: item.news_id }));
   useEffect(() => {
-    fetchAllNews().then(setNewsList);
+    fetchAllNews().then((data)=> {
+        setNewsList(mapped(data));
+    });
   }, []);
 
   const handleEdit = (item: any) => {
     setSelected(item);
+    console.log(item);
+    console.log(selected.id);
     setForm({ ...item });
     setShowModal(true);
   };
@@ -41,7 +48,7 @@ export default function AdminNewsPage() {
     try {
       await deleteNews(id);
       setSuccess("Đã xóa bài báo!");
-      setNewsList(await fetchAllNews());
+      setNewsList(mapped( await fetchAllNews()));
       setSelected(null);
       setForm(emptyNews);
     } catch {
@@ -57,14 +64,14 @@ export default function AdminNewsPage() {
     setError(null);
     setSuccess(null);
     try {
-      if (selected && selected.id) {
-        await updateNews(selected.id, form);
+      if (form.id ) {
+        await updateNews(form.id, form);
         setSuccess("Cập nhật thành công!");
       } else {
         await createNews(form);
         setSuccess("Tạo mới thành công!");
       }
-      setNewsList(await fetchAllNews());
+      setNewsList(mapped(await fetchAllNews()) );
       setSelected(null);
       setForm(emptyNews);
       setShowModal(false);
@@ -152,15 +159,50 @@ export default function AdminNewsPage() {
               </div>
               <div>
                 <label className="block font-semibold">Nội dung</label>
-                <textarea
-                  name="content"
-                  value={form.content}
-                  onChange={(e) =>
-                    setForm((f) => ({ ...f, content: e.target.value }))
-                  }
-                  className="w-full border rounded p-2"
-                  rows={8}
-                />
+                {/*<textarea*/}
+                {/*  name="content"*/}
+                {/*  value={form.content}*/}
+                {/*  // onChange={(e) =>*/}
+                {/*  //   setForm((f) => ({ ...f, content: e.target.value }))*/}
+                {/*  // }*/}
+                {/*  className="w-full border rounded p-2"*/}
+                {/*  rows={8}*/}
+                {/*  onClick={() => setOpenContenModal(true)}*/}
+                {/*/>*/}
+                {/*  {openContenModal &&  (*/}
+                {/*      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50">*/}
+                {/*          <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-4xl relative animate-fadeIn overflow-y-auto max-h-[98vh]">*/}
+
+                {/*          <button*/}
+                {/*              className="absolute top-3 right-3 text-2xl text-gray-400 hover:text-red-500"*/}
+                {/*              onClick={() => setOpenContenModal(false)}*/}
+                {/*          >*/}
+                {/*              &times;*/}
+                {/*          </button>*/}
+                      <LessonContentEditor
+                          name={"content"}
+                          value={
+                              typeof form.content === "string"
+                                  ? form.content
+                                  : ""
+                          }
+                          // name={"content"}
+                          // onChange={(e) =>
+                          //     setForm((f) => ({ ...f, content: e.target.value }))
+                          // }
+                          style={{ minHeight: 150, background: "#fff" }}
+                          onChange={(val) => {
+                              setForm((prev: any) =>
+                                  prev ? { ...prev, content: val || "" } : prev
+                              );
+                          }}
+                      />
+
+                  {/*        </div>*/}
+                  {/*    </div>*/}
+                  {/*)*/}
+                  {/*}*/}
+
               </div>
               <div>
                 <label className="block font-semibold">Ảnh</label>

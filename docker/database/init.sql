@@ -1,4 +1,8 @@
 -- Drop tables in reverse order of creation to avoid dependency issues
+DROP TABLE IF EXISTS assignment_course;
+DROP TABLE IF EXISTS assignment_user;
+DROP TABLE IF EXISTS course_instructor;
+DROP TABLE IF EXISTS course_tag;
 DROP TABLE IF EXISTS submissions;
 DROP TABLE IF EXISTS schedules;
 DROP TABLE IF EXISTS progress;
@@ -15,6 +19,7 @@ DROP TABLE IF EXISTS courses;
 DROP TABLE IF EXISTS instructors;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS news;
+DROP TABLE IF EXISTS tags;
 
 -- Create tables in order of dependency
 
@@ -44,7 +49,7 @@ CREATE TABLE users (
   "position" TEXT,
   start_date TIMESTAMP,
   department VARCHAR(100),
-  promotion BOOLEAN
+  promotion BOOLEAN DEFAULT FALSE
 );
 
 -- Bảng instructors: Giảng viên (nếu cần tách riêng)
@@ -144,11 +149,12 @@ CREATE TABLE faqs (
 -- Bảng lesson_content: Nội dung chi tiết của bài học
 CREATE TABLE lesson_content (
   lesson_content_id SERIAL PRIMARY KEY,
-  lesson_id INTEGER REFERENCES lessons(lesson_id) UNIQUE ON DELETE CASCADE,
+  lesson_id INTEGER UNIQUE,
   video_url VARCHAR(255),
   slide_url VARCHAR(255),
   pdf_url VARCHAR(255),
-  content TEXT
+  content TEXT,
+  FOREIGN KEY (lesson_id) REFERENCES lessons(lesson_id) ON DELETE CASCADE
 );
 
 -- Bảng course_packages: Gói khóa học (mở rộng để lưu instructor, image, price, level, featured)
