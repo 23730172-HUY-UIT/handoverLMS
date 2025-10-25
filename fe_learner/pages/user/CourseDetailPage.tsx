@@ -212,35 +212,3 @@ const CourseDetailPage: React.FC<CourseDetailPageProps> = ({
 };
 
 export default CourseDetailPage;
-{
-  /* Reviews */
-}
-//       <div className="mb-8">
-//         <h2 className="text-xl font-bold mb-2">Learner Reviews</h2>
-//         <div className="space-y-2">
-//           {course.reviews.map((r, i) => (
-//             <div key={i} className="bg-gray-100 rounded p-3 flex items-center gap-3">
-//               <span className="font-bold text-green-700">{r.user}</span>
-//               <span className="text-yellow-500">{'★'.repeat(r.rating)}</span>
-//               <span className="text-gray-700 text-sm">{r.comment}</span>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-
-//       {/* FAQ */}
-//       <div className="mb-8">
-//         <h2 className="text-xl font-bold mb-2">Frequently Asked Questions</h2>
-//         <div className="space-y-2">
-//           {course.faqs.map((faq, i) => (
-//             <div key={i} className="bg-gray-50 rounded p-3">
-//               <div className="font-semibold text-green-700">Q: {faq.q}</div>
-//               <div className="text-gray-700">A: {faq.a}</div>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </div>
-//   </div>
-//   // );
-// }

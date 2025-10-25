@@ -1,6 +1,8 @@
-const {DataTypes} = require('sequelize');
+// const {DataTypes} = require('sequelize');
+import { DataTypes } from 'sequelize';
+import sequelize from '../../config/sequelize.js';
 
-module.exports = (sequelize) => {
+export default function db (sequelize) {
     // User: Người dùng hệ thống (học viên, giảng viên, quản trị)
     // Quan hệ: Enrollment (nhiều-nhiều với Course), CourseInstructor (nhiều-nhiều với Course), AssignmentUser (nhiều-nhiều với Assignment), Submission, Progress, Review
     const User = sequelize.define('User', {
@@ -99,6 +101,18 @@ module.exports = (sequelize) => {
         lesson_id: {type: DataTypes.INTEGER, allowNull: false, field: 'lesson_id'}, // FK
         completed: {type: DataTypes.BOOLEAN},
         timestamp: {type: DataTypes.DATE},
+    });
+
+
+    const LessonContent = sequelize.define('LessonContent', {
+        lesson_contentId: { type: DataTypes.INTEGER, field: 'lesson_id', primaryKey: true },
+        video_url: { type: DataTypes.STRING },
+        slide_url: { type: DataTypes.STRING },
+        pdf_url: { type: DataTypes.STRING },
+        content: { type: DataTypes.TEXT }
+    }, {
+        tableName: 'lesson_content',
+        timestamps: false,
     });
 
     // Review: Đánh giá khóa học của User
@@ -260,6 +274,7 @@ module.exports = (sequelize) => {
         Course,
         Module,
         Lesson,
+        LessonContent,
         Enrollment,
         Assignment,
         Submission,

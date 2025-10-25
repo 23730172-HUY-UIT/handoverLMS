@@ -14,6 +14,7 @@ DROP TABLE IF EXISTS faqs;
 DROP TABLE IF EXISTS enrollments;
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS lessons;
+DROP TABLE IF EXISTS lessons_content;
 DROP TABLE IF EXISTS modules;
 DROP TABLE IF EXISTS courses;
 DROP TABLE IF EXISTS instructors;
@@ -98,6 +99,15 @@ CREATE TABLE lessons (
   title TEXT,
   duration INTEGER,
   content TEXT
+);
+
+CREATE TABLE lesson_content (
+ lesson_content_id SERIAL PRIMARY KEY,
+  video_url VARCHAR(255),
+  slide_url VARCHAR(255),
+  pdf_url VARCHAR(255),
+  content TEXT,
+  lesson_id INTEGER REFERENCES lessons(lesson_id) ON DELETE CASCADE
 );
 
 -- Bảng reviews: Đánh giá khóa học

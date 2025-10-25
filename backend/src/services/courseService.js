@@ -34,9 +34,11 @@ export async function getCourseById(courseId) {
     include: [
       { model: db.Instructor, as: 'instructor', attributes: ['name', 'title', 'avatar', 'bio'] },
       { model: db.Module, as: 'modules', attributes: ['module_id', 'title'], include: [
-        { model: db.Lesson, as: 'lessons', attributes: ['lesson_id', 'title', 'duration'], include: [
+        { model: db.Lesson, as: 'lessons', attributes: ['lesson_id', 'title', 'duration'],
+            include: [
           { model: db.LessonContent, as: 'content', attributes: ['video_url', 'slide_url', 'pdf_url', 'content'] }
-        ] }
+        ]
+        }
       ] },
   { model: db.Review, as: 'reviews', attributes: [['user_name', 'user'], 'rating', 'comment', 'review_id'], separate: true, order: [['review_id', 'DESC']] },
   { model: db.Faq, as: 'faqs', attributes: [['question', 'q'], ['answer', 'a'], 'faq_id'], separate: true, order: [['faq_id', 'ASC']] }
